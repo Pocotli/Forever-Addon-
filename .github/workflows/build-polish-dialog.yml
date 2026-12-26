@@ -1,0 +1,30 @@
+name: Build Polish StylesMod dialog.tlk
+
+on:
+  push:
+    branches:
+      - polish-stylesmod-dialogtlk-20261226
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-polish-dialog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and verify Polish TLK
+        run: python Polish-StylesMod/build_polish_dialog.py
+      - name: Publish dialog.tlk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Polish-StylesMod-dialog-tlk
+          path: Polish-StylesMod/dialog.tlk
+          if-no-files-found: error
+          retention-days: 30
