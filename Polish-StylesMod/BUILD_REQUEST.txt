@@ -1,0 +1,1 @@
+Build the Polish StylesMod dialog.tlk using the workflow in .github/workflows/build-polish-dialog.yml.
